@@ -1,21 +1,41 @@
 
+Option Explicit
+
+Dim fso, shell
+Dim folder, python, appfile
+Dim command, logFile
+
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
 
 folder = fso.GetParentFolderName(WScript.ScriptFullName)
 
-pythonw = folder & "\.venv\Scripts\pythonw.exe"
+python = folder & "\.venv\Scripts\python.exe"
 appfile = folder & "\voice_assistant.py"
+logFile = folder & "\sanjaybot.log"
 
-If Not fso.FileExists(pythonw) Then
-    MsgBox "Python virtual environment not found!", 16, "SANJAYBOT"
+If Not fso.FileExists(python) Then
+    MsgBox "Python not found: " & python, 16, "SANJAYBOT"
     WScript.Quit
 End If
 
 If Not fso.FileExists(appfile) Then
-    MsgBox "app.py not found!", 16, "SANJAYBOT"
+    MsgBox "Application not found: " & appfile, 16, "SANJAYBOT"
     WScript.Quit
 End If
 
+' Set project working directory
 shell.CurrentDirectory = folder
-shell.Run """" & pythonw & """ """ & appfile & """", 0, False
+
+' Launch Python and save diagnostic output
+command = "cmd.exe /d /c " & _
+          """" & """" & python & """" & _
+          " " & """" & appfile & """" & _
+          " >> " & """" & logFile & """" & _
+          " 2>&1" & """"
+
+' 0 = completely hidden, False = do not wait
+shell.Run command, 0, False
+
+Set shell = Nothing
+Set fso = Nothing
