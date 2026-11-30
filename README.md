@@ -14,9 +14,8 @@ REQUIREMENTS
 ------------
 - Windows 10 or Windows 11
 - Python 3.11 (64-bit) installed from python.org
-- Internet connection for Google's online speech recognition
 - Working microphone and speakers
-- 
+
 DOWNLOAD PYTHON 11 at following link
 https://www.python.org/downloads/release/python-3110/
 
