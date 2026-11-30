@@ -1,10 +1,80 @@
 # AI BABY ALLIEN CHATBOT THAT RUNS LOCALLY
 
-# REQUIREMENTS
+SANJAYBOT WINDOWS VOICE ASSISTANT
+=================================
 
-## Python
+CONTENTS
+--------
+voice_assistant.py   Main Python voice assistant
+requirements.txt     Python packages
+INSTALL.bat          Creates a virtual environment and installs packages
+START_ASSISTANT.bat  Starts the assistant
 
-## Ollama
+REQUIREMENTS
+------------
+- Windows 10 or Windows 11
+- Python 3.11 (64-bit) installed from python.org
+- Internet connection for Google's online speech recognition
+- Working microphone and speakers
+
+INSTALLATION
+------------
+1. Extract the ZIP file to a normal folder, for example:
+   C:\Users\YourName\Sanjaybot_Windows_Voice_Assistant
+
+2. Double-click INSTALL.bat and wait for installation to finish.
+
+3. Double-click START_ASSISTANT.bat.
+
+4. Allow microphone access if Windows asks.
+
+If the PyAudio installation fails, open PowerShell in this folder and run:
+   .venv\Scripts\python.exe -m pip install pipwin
+   .venv\Scripts\python.exe -m pipwin install pyaudio
+
+If pipwin cannot find a compatible wheel, install a compatible PyAudio wheel
+for your exact Python version and Windows architecture, or use a supported
+Python 3.11 64-bit installation.
+
+Install Visual C++  for windows from following link
+
+https://aka.ms/vc14/vc_redist.x64.exe?utm_source=chatgpt.com
+
+EXAMPLE VOICE COMMANDS
+----------------------
+"Open Notepad"
+"Open Calculator"
+"Open Downloads"
+"Open YouTube"
+"Search Google for weather"
+"Search YouTube for worship songs"
+"Type hello how are you"
+"Copy"
+"Paste"
+"Volume up"
+"Volume down"
+"Mute"
+"Next song"
+"Take screenshot"
+"Lock computer"
+"Tell me the time"
+"Shutdown computer"
+"Restart computer"
+"Stop listening"
+
+IMPORTANT SAFETY NOTES
+----------------------
+- Shutdown, restart, sleep and empty recycle bin require spoken confirmation.
+- Shutdown and restart use a 30-second delay. Say "cancel shutdown" to abort
+  a pending shutdown.
+- The "type ..." command types into whichever application currently has focus.
+  Check the active window before using it.
+- Keyboard shortcuts and mouse/keyboard automation act on the active desktop.
+- Speech recognition uses Google's online service. Your microphone audio is
+  sent to that service for recognition; this version is not offline.
+- This is a starter voice-command assistant, not unrestricted control of every
+  Windows setting or application.
+
 
 # Ask Chatgpt how to install it on your OS by uploading app.py and requirements.txt
 
