@@ -371,28 +371,9 @@ class Assistant(QMainWindow):
         return answer
         if reply is None:
             return False
-        
-            # Open the default web browser
-            if cmd in (
-                "open browser",
-                "launch browser",
-                "start browser",
-                "open internet",
-                "open web browser"
-            ):
-                webbrowser.open("https://www.google.com")
-                reply = "Opening your web browser."
-
-            # Open a website in the browser
-            if cmd.startswith("go to "):
-                website = cmd.replace("go to ", "", 1).strip()
-
-                if website:
-                    if not website.startswith(("http://", "https://")):
-                        website = "https://" + website
-
-                    webbrowser.open(website)
-                    reply = f"Opening {website}."
+	
+        # Open the default web browser
+    
 
     def handle_computer_command(self, phrase):
         cmd = phrase.lower().strip()
@@ -518,7 +499,26 @@ class Assistant(QMainWindow):
             )
             pyautogui.screenshot().save(str(filename))
             reply = "Screenshot saved in your Pictures folder."
-
+        if cmd in (
+                    "open browser",
+                    "launch browser",
+                    "start browser",
+                    "open internet",
+                    "open web browser"
+                ):
+                    webbrowser.open("https://www.google.com")
+                    reply = "Opening your web browser."
+        
+                # Open a website in the browser
+        if cmd.startswith("go to "):
+                    website = cmd.replace("go to ", "", 1).strip()
+        
+                    if website:
+                        if not website.startswith(("http://", "https://")):
+                            website = "https://" + website
+        
+                        webbrowser.open(website)
+                        reply = f"Opening {website}."
         # Current time
         if cmd in ("what time is it", "tell me the time"):
             reply = "The time is " + datetime.now().strftime("%I:%M %p")
@@ -529,7 +529,7 @@ class Assistant(QMainWindow):
         self.bus.assistant.emit(reply)
         self.speak(reply)
         return True
-   
+        
     def speak(self, text):
         if self.kokoro is None:
             self.bus.status.emit("Kokoro voice model not ready")
