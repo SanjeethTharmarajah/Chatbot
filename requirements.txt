@@ -1,5 +1,61 @@
 
-# SANJAYBOT Floating Alien - Complete Windows Requirements
+# SANJAYBOT Windows AI Voice Assistant PRO
+
+# AI speech recognition
+faster-whisper
+
+# Kokoro text-to-speech
+kokoro
+soundfile
+
+# Voice effects and audio processing
+librosa
+numpy
+sounddevice
+
+# Voice activity detection
+webrtcvad-wheels
+
+# Desktop interface
+PySide6
+
+# AI communication
+requests
+
+# Mouse and keyboard control
+pyautogui
+
+# Image processing
+Pillow
+
+
+# SANJAYBOT Windows Voice Assistant PRO
+
+# AI and speech recognition
+faster-whisper
+kokoro
+
+# Child-like voice effects and audio processing
+librosa
+numpy
+sounddevice
+soundfile
+
+# Microphone voice activity detection
+webrtcvad-wheels
+
+# Desktop interface
+PySide6
+
+# AI communication
+requests
+
+# Windows mouse and keyboard control
+pyautogui
+
+# Image processing
+Pillow
+
 
 # Main interface
 PySide6>=6.7
