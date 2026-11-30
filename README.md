@@ -43,6 +43,11 @@ Install Visual C++  for windows from following link
 
 https://aka.ms/vc14/vc_redist.x64.exe?utm_source=chatgpt.com
 
+ONCE INSTALLING IS COMPLETE
+
+Open START_ASSISTANT.bat in windows and start speaking by clicking the allien and round circle means assistant is listening to your voice
+then it first install kokoro and speech modules after that open once it start to speak close it by right clicking and selecting exit then you can open it using Start_SANJAYBOT.vbs
+
 EXAMPLE VOICE COMMANDS
 ----------------------
 "Open Notepad"
