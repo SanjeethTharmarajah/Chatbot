@@ -200,6 +200,69 @@ class ContinuousListener(threading.Thread):
                     self.on_utterance(np.frombuffer(pcm, dtype=np.int16).astype(np.float32)/32768, None)
                 active, speech_frames, silence_frames = False, [], 0
 
+
+class StatusBalloon(QWidget):
+    """Small floating speech balloon shown above the alien for status updates."""
+    def __init__(self, parent=None):
+        super().__init__(parent, Qt.WindowType.Tool |
+                         Qt.WindowType.FramelessWindowHint |
+                         Qt.WindowType.WindowStaysOnTopHint |
+                         Qt.WindowType.WindowDoesNotAcceptFocus)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
+        self.message = "Starting SANJAYBOT..."
+        self.setFixedSize(300, 76)
+        self.hide()
+
+        self.hide_timer = QTimer(self)
+        self.hide_timer.setSingleShot(True)
+        self.hide_timer.timeout.connect(self.hide)
+
+    def show_message(self, message, duration=4200):
+        self.message = str(message)
+        self.adjustSize()
+        self.update()
+        self.show()
+        self.raise_()
+        self.hide_timer.start(duration)
+
+    def adjustSize(self):
+        # Keep the balloon compact while allowing longer status messages.
+        fm = self.fontMetrics()
+        rect = fm.boundingRect(0, 0, 270, 1000,
+                               Qt.TextFlag.TextWordWrap, self.message)
+        height = max(68, min(116, rect.height() + 34))
+        self.setFixedSize(300, height)
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+
+        body = self.rect().adjusted(2, 2, -2, -13)
+        painter.setPen(QPen(QColor(76, 224, 255, 235), 1.6))
+        painter.setBrush(QColor(5, 22, 43, 238))
+        painter.drawRoundedRect(body, 15, 15)
+
+        # Small speech-balloon pointer at the bottom centre.
+        cx = self.width() // 2
+        tail = [
+            QPoint(cx - 9, body.bottom() - 1),
+            QPoint(cx, self.height() - 2),
+            QPoint(cx + 9, body.bottom() - 1),
+        ]
+        painter.setPen(QPen(QColor(76, 224, 255, 235), 1.4))
+        painter.setBrush(QColor(5, 22, 43, 245))
+        from PySide6.QtGui import QPolygon
+        painter.drawPolygon(QPolygon(tail))
+
+        painter.setPen(QColor(235, 250, 255))
+        text_rect = body.adjusted(13, 8, -13, -6)
+        painter.drawText(text_rect,
+                         int(Qt.AlignmentFlag.AlignCenter |
+                             Qt.TextFlag.TextWordWrap),
+                         self.message)
+        painter.end()
+
 class Assistant(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -212,6 +275,7 @@ class Assistant(QMainWindow):
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
         self.robot = FloatingAlien()
+        self.balloon = StatusBalloon()
         self.setCentralWidget(self.robot)
         self.setFixedSize(self.robot.size())
 
@@ -261,8 +325,33 @@ class Assistant(QMainWindow):
             self.close()
 
     def set_status(self, value):
+        value = str(value)
         self.setToolTip(value)
         self.robot.setToolTip(value)
+        if hasattr(self, "balloon"):
+            self._position_balloon()
+            self.balloon.show_message(value)
+
+    def _position_balloon(self):
+        if not hasattr(self, "balloon"):
+            return
+        self.balloon.adjustSize()
+        screen = QApplication.screenAt(self.frameGeometry().center())
+        if screen is None:
+            screen = QApplication.primaryScreen()
+        if screen is None:
+            return
+        area = screen.availableGeometry()
+        x = self.x() + (self.width() - self.balloon.width()) // 2
+        y = self.y() - self.balloon.height() - 12
+        x = max(area.left() + 8, min(x, area.right() - self.balloon.width() - 8))
+        if y < area.top() + 8:
+            y = self.y() + self.height() + 8
+        self.balloon.move(x, y)
+
+    def moveEvent(self, event):
+        super().moveEvent(event)
+        self._position_balloon()
 
     def add_error(self, value):
         print("ASSISTANT ERROR:", value, flush=True)
@@ -669,6 +758,8 @@ class Assistant(QMainWindow):
 
 
     def closeEvent(self, event):
+        if hasattr(self, 'balloon'):
+            self.balloon.hide()
         self.stop_event.set()
         self.stop_speaking()
         event.accept()
