@@ -59,7 +59,7 @@ Category	Example voice command
 Applications	"Open Notepad", "Open Calculator", "Open Task Manager"
 Browser	"Open Chrome", "Open Edge", "Open Firefox"
 Websites	"Go to YouTube.com", "Open Facebook"
-Search	"Search Google for artificial intelligence", "search internet for anything"
+Search	"Search Google for artificial intelligence", "search the internet for anything"
 Browser tabs	"New tab", "Close tab", "Next tab", "Previous tab"
 Browser navigation	"Go back", "Go forward", "Refresh page"
 Mouse	"Click", "Double click", "Right click"
