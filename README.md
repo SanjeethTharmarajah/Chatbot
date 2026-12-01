@@ -18,6 +18,7 @@ REQUIREMENTS
 - Python 3.11 (64-bit) installed from python.org
 - Working microphone and speakers
 - Atleast 16GB RAM, 500GB SSD Drive AND 3.2 GHZ Processor
+- Internet Connection to search internet
 
 DOWNLOAD PYTHON 11 at following link
 https://www.python.org/downloads/release/python-3110/
@@ -58,7 +59,7 @@ Category	Example voice command
 Applications	"Open Notepad", "Open Calculator", "Open Task Manager"
 Browser	"Open Chrome", "Open Edge", "Open Firefox"
 Websites	"Go to YouTube.com", "Open Facebook"
-Search	"Search Google for artificial intelligence"
+Search	"Search Google for artificial intelligence", "search internet for anything"
 Browser tabs	"New tab", "Close tab", "Next tab", "Previous tab"
 Browser navigation	"Go back", "Go forward", "Refresh page"
 Mouse	"Click", "Double click", "Right click"
