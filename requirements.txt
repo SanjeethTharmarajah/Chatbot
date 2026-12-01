@@ -80,3 +80,7 @@ requests>=2.32
 
 # Windows computer control
 pyautogui>=0.9.54
+
+# Local Ollama HTTP API and internet search
+requests>=2.32,<3
+ddgs>=9,<10
