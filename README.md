@@ -3,6 +3,8 @@
 SANJAYBOT WINDOWS VOICE ASSISTANT
 =================================
 
+![Milo the Sanjaybot](babyallien.png)
+
 CONTENTS
 --------
 voice_assistant.py   Main Python voice assistant
