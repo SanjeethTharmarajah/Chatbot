@@ -94,3 +94,5 @@ IMPORTANT SAFETY NOTES
   </a>
 </p>
 
+Note: If you hear chatbot talking after you closed the app then press CTRL+ALT+DEL and select task manager and in task manager end all python that is running
+
