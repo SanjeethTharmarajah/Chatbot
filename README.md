@@ -51,25 +51,19 @@ then it first install kokoro and speech modules after that it will speech back t
 
 EXAMPLE VOICE COMMANDS
 ----------------------
-"Open Notepad"
-"Open Calculator"
-"Open Downloads"
-"Open YouTube"
-"Search Google for weather"
-"Search YouTube for worship songs"
-"Type hello how are you"
-"Copy"
-"Paste"
-"Volume up"
-"Volume down"
-"Mute"
-"Next song"
-"Take screenshot"
-"Lock computer"
-"Tell me the time"
-"Shutdown computer"
-"Restart computer"
-"Stop listening"
+Category	Example voice command
+Applications	"Open Notepad", "Open Calculator", "Open Task Manager"
+Browser	"Open Chrome", "Open Edge", "Open Firefox"
+Websites	"Go to YouTube.com", "Open Facebook"
+Search	"Search Google for artificial intelligence"
+Browser tabs	"New tab", "Close tab", "Next tab", "Previous tab"
+Browser navigation	"Go back", "Go forward", "Refresh page"
+Mouse	"Click", "Double click", "Right click"
+Keyboard	"Press Enter", "Press Escape", "Select all", "Copy", "Paste"
+Typing	"Type hello, how are you?"
+Desktop	"Show desktop", "Switch window", "Take screenshot"
+Audio	"Volume up", "Volume down", "Mute volume"
+Assistant	"Stop listening", "Resume listening", "Stop speaking"
 
 IMPORTANT SAFETY NOTES
 ----------------------
