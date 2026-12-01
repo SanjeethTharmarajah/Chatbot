@@ -20,9 +20,6 @@ REQUIREMENTS
 - Atleast 16GB RAM, 500GB SSD Drive AND 3.2 GHZ Processor
 - Internet Connection to search internet
 
-DOWNLOAD PYTHON 11 at following link
-https://www.python.org/downloads/release/python-3110/
-
 INSTALLATION
 ------------
 1. Extract the ZIP file to a normal folder, for example:
