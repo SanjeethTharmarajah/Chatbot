@@ -50,8 +50,10 @@ Then restart your computer and search in windows search bar advanced system sett
 
 ONCE INSTALLING IS COMPLETE
 
-Open START_ASSISTANT.bat in windows and start speaking by clicking the allien and round circle means assistant is listening to your voice. Speak couple of time turning the speech on and off by clicking hte allien 
-then it first install kokoro and speech modules after that it will speech back then open once it start to speak close it by right clicking and selecting exit then you can open it using Start_SANJAYBOT.vbs
+Open START_ASSISTANT.bat in windows and start speaking by clicking the allien and round circle means assistant is listening to your voice. Speak couple of times turning the speech on and off by clicking the allien 
+then wait a while, it will first install kokoro and speech modules after that it will speech back, then start to speak close it by right clicking and selecting exit then you can open it using Start_SANJAYBOT.vbs
+
+Note: ALLOW python in windows defender firewall
 
 EXAMPLE VOICE COMMANDS
 ----------------------
