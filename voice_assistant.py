@@ -6,7 +6,7 @@ right-click for controls. Uses local Whisper, Ollama and Kokoro.
 import os
 os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
 
-import sys, time, queue, threading, re, webbrowser, urllib.parse
+import sys, time, queue, threading, re, webbrowser, urllib.parse, subprocess, shutil
 from datetime import datetime
 from pathlib import Path
 
@@ -369,158 +369,212 @@ class Assistant(QMainWindow):
         answer = response.json()["message"]["content"].strip()
         self.history.append({"role": "assistant", "content": answer})
         return answer
-        if reply is None:
-            return False
-	
-        # Open the default web browser
-    
-
     def handle_computer_command(self, phrase):
-        cmd = phrase.lower().strip()
-
+        """Execute explicit, allow-listed desktop and browser commands."""
+        original = phrase.strip()
+        cmd = re.sub(r"\s+", " ", original.lower()).strip(" .!?")
         reply = None
 
-        # Open Windows applications
-        apps = {
-            "notepad": "notepad.exe",
-            "calculator": "calc.exe",
-            "paint": "mspaint.exe",
-            "file explorer": "explorer.exe",
-            "task manager": "taskmgr.exe"
+        # Launch only known applications; never pass dictated text to a shell.
+        app_aliases = {
+            "notepad": ["notepad.exe"],
+            "calculator": ["calc.exe"],
+            "paint": ["mspaint.exe"],
+            "file explorer": ["explorer.exe"],
+            "explorer": ["explorer.exe"],
+            "task manager": ["taskmgr.exe"],
+            "command prompt": ["cmd.exe"],
+            "powershell": ["powershell.exe"],
+            "settings": ["cmd.exe", "/c", "start", "", "ms-settings:"],
+        }
+        browser_aliases = {
+            "chrome": ["chrome", "chrome.exe"],
+            "google chrome": ["chrome", "chrome.exe"],
+            "edge": ["msedge", "msedge.exe"],
+            "microsoft edge": ["msedge", "msedge.exe"],
+            "firefox": ["firefox", "firefox.exe"],
         }
 
-        for name, program in apps.items():
-            if cmd in (f"open {name}", f"launch {name}", f"start {name}"):
-                os.startfile(program)
-                reply = f"Opening {name}."
-                break
+        launch_match = re.fullmatch(r"(?:open|launch|start) (.+)", cmd)
+        if launch_match:
+            requested = launch_match.group(1)
+            if requested in app_aliases:
+                try:
+                    subprocess.Popen(app_aliases[requested], shell=False)
+                    reply = f"Opening {requested}."
+                except Exception as exc:
+                    reply = f"I couldn't open {requested}: {exc}"
+            elif requested in browser_aliases:
+                try:
+                    subprocess.Popen(browser_aliases[requested], shell=False)
+                    reply = f"Opening {requested}."
+                except Exception:
+                    # Fallback to the system's default browser if a named
+                    # browser executable is not on PATH.
+                    if requested in ("chrome", "google chrome"):
+                        url = "https://www.google.com"
+                    else:
+                        url = "https://www.google.com"
+                    webbrowser.open(url)
+                    reply = f"Trying to open {requested} in your default browser."
 
-        # Open websites
-        if cmd.startswith("open website "):
-            website = cmd.replace("open website ", "", 1).strip()
-            if " " not in website:
+        # Browser launch / navigation / web search.
+        if reply is None and cmd in (
+            "open browser", "launch browser", "start browser",
+            "open internet", "open web browser"
+        ):
+            webbrowser.open("https://www.google.com")
+            reply = "Opening your default web browser."
+
+        website_match = re.match(r"^(?:open website|go to|navigate to) (.+)$", original, re.I)
+        if reply is None and website_match:
+            website = website_match.group(1).strip().rstrip(".,!?")
+            if website and " " not in website:
                 if not website.startswith(("http://", "https://")):
                     website = "https://" + website
-                webbrowser.open(website)
-                reply = "Opening website."
+                parsed = urllib.parse.urlparse(website)
+                if parsed.scheme in ("http", "https") and parsed.netloc:
+                    webbrowser.open(website)
+                    reply = f"Opening {website}."
+                else:
+                    reply = "That website address doesn't look valid."
 
-        if cmd == "open youtube":
-            webbrowser.open("https://www.youtube.com")
-            reply = "Opening YouTube."
-
-        if cmd == "open google":
-            webbrowser.open("https://www.google.com")
-            reply = "Opening Google."
-
-        # Google search
-        if cmd.startswith("search google for "):
-            query = phrase.strip()[18:]
-            url = "https://www.google.com/search?q=" + urllib.parse.quote(query)
+        sites = {
+            "open youtube": ("https://www.youtube.com", "Opening YouTube."),
+            "open google": ("https://www.google.com", "Opening Google."),
+            "open facebook": ("https://www.facebook.com", "Opening Facebook."),
+            "open gmail": ("https://mail.google.com", "Opening Gmail."),
+            "open wikipedia": ("https://www.wikipedia.org", "Opening Wikipedia."),
+            "open chatgpt": ("https://chatgpt.com", "Opening ChatGPT."),
+        }
+        if reply is None and cmd in sites:
+            url, reply = sites[cmd]
             webbrowser.open(url)
-            reply = "Searching Google."
 
-        # Mouse control
-        match = re.search(r"move mouse to (\d+) (\d+)", cmd)
+        search_prefixes = ("search google for ", "google search for ", "search the web for ")
+        if reply is None:
+            for prefix in search_prefixes:
+                if cmd.startswith(prefix):
+                    query = original[len(prefix):].strip()
+                    if query:
+                        webbrowser.open(
+                            "https://www.google.com/search?q=" + urllib.parse.quote_plus(query)
+                        )
+                        reply = f"Searching Google for {query}."
+                    break
 
-        if match:
-            x, y = map(int, match.groups())
-            pyautogui.moveTo(x, y, duration=0.3)
-            reply = f"Moving mouse to {x}, {y}."
+        # Browser tab controls (Chrome, Edge, Firefox and most Chromium browsers).
+        browser_hotkeys = {
+            "new tab": ("ctrl", "t"),
+            "open new tab": ("ctrl", "t"),
+            "close tab": ("ctrl", "w"),
+            "close current tab": ("ctrl", "w"),
+            "reopen closed tab": ("ctrl", "shift", "t"),
+            "next tab": ("ctrl", "tab"),
+            "previous tab": ("ctrl", "shift", "tab"),
+            "go back": ("alt", "left"),
+            "browser back": ("alt", "left"),
+            "go forward": ("alt", "right"),
+            "browser forward": ("alt", "right"),
+            "refresh page": ("ctrl", "r"),
+            "reload page": ("ctrl", "r"),
+            "stop page loading": ("esc",),
+            "focus address bar": ("ctrl", "l"),
+            "open downloads": ("ctrl", "j"),
+            "open bookmarks": ("ctrl", "shift", "o"),
+            "zoom in": ("ctrl", "+"),
+            "zoom out": ("ctrl", "-"),
+            "reset zoom": ("ctrl", "0"),
+            "full screen": ("f11",),
+        }
+        if reply is None and cmd in browser_hotkeys:
+            pyautogui.hotkey(*browser_hotkeys[cmd])
+            reply = "Browser shortcut completed."
 
-        if cmd in ("click", "click mouse", "left click"):
+        # Mouse movement and clicks.
+        if reply is None:
+            match = re.fullmatch(r"move mouse to (\d+) (\d+)", cmd)
+            if match:
+                x, y = map(int, match.groups())
+                screen_w, screen_h = pyautogui.size()
+                if 0 <= x < screen_w and 0 <= y < screen_h:
+                    pyautogui.moveTo(x, y, duration=0.3)
+                    reply = f"Moving mouse to {x}, {y}."
+                else:
+                    reply = "Those coordinates are outside the screen."
+        if reply is None and cmd in ("click", "click mouse", "left click"):
             pyautogui.click()
             reply = "Clicking."
-
-        if cmd in ("double click", "double click mouse"):
+        elif reply is None and cmd in ("double click", "double click mouse"):
             pyautogui.doubleClick()
             reply = "Double clicking."
-
-        if cmd in ("right click", "right click mouse"):
+        elif reply is None and cmd in ("right click", "right click mouse"):
             pyautogui.rightClick()
             reply = "Right clicking."
-
-        if cmd == "scroll down":
+        elif reply is None and cmd == "scroll down":
             pyautogui.scroll(-5)
             reply = "Scrolling down."
-
-        if cmd == "scroll up":
+        elif reply is None and cmd == "scroll up":
             pyautogui.scroll(5)
             reply = "Scrolling up."
 
-        # Type dictated text
-        if cmd.startswith("type "):
-            text_to_type = phrase.strip()[5:]
-            pyautogui.write(text_to_type, interval=0.03)
-            reply = "Typing."
+        # Dictation: text after "type" is entered into the currently focused app.
+        if reply is None and original.lower().startswith("type "):
+            text_to_type = original[5:].strip()
+            if text_to_type:
+                pyautogui.write(text_to_type, interval=0.02)
+                reply = "Typing."
 
-        # Keyboard commands
+        # Keyboard shortcuts and individual keys.
         keys = {
-            "press enter": "enter",
-            "press space": "space",
-            "press tab": "tab",
-            "press escape": "esc",
-            "press backspace": "backspace",
-            "press delete": "delete",
-            "press up": "up",
-            "press down": "down",
-            "press left": "left",
-            "press right": "right",
-            "copy": "ctrl+c",
-            "paste": "ctrl+v",
-            "select all": "ctrl+a",
-            "undo": "ctrl+z",
-            "save": "ctrl+s"
+            "press enter": ("enter",), "press space": ("space",),
+            "press tab": ("tab",), "press escape": ("esc",),
+            "press backspace": ("backspace",), "press delete": ("delete",),
+            "press up": ("up",), "press down": ("down",),
+            "press left": ("left",), "press right": ("right",),
+            "press home": ("home",), "press end": ("end",),
+            "press page up": ("pageup",), "press page down": ("pagedown",),
+            "copy": ("ctrl", "c"), "paste": ("ctrl", "v"),
+            "cut": ("ctrl", "x"), "select all": ("ctrl", "a"),
+            "undo": ("ctrl", "z"), "redo": ("ctrl", "y"),
+            "save": ("ctrl", "s"), "print": ("ctrl", "p"),
+            "find": ("ctrl", "f"),
         }
-
-        if cmd in keys:
-            pyautogui.hotkey(*keys[cmd].split("+"))
+        if reply is None and cmd in keys:
+            pyautogui.hotkey(*keys[cmd])
             reply = "Done."
 
-        # Volume controls
-        volume_commands = {
-            "increase volume": "volumeup",
-            "volume up": "volumeup",
-            "decrease volume": "volumedown",
-            "volume down": "volumedown",
-            "mute volume": "volumemute",
-            "unmute volume": "volumemute"
+        # Windows desktop and window management shortcuts.
+        desktop_keys = {
+            "show desktop": ("win", "d"),
+            "minimize all windows": ("win", "m"),
+            "restore windows": ("win", "shift", "m"),
+            "switch window": ("alt", "tab"),
+            "switch application": ("alt", "tab"),
+            "close window": ("alt", "f4"),
+            "lock computer": ("win", "l"),
         }
+        if reply is None and cmd in desktop_keys:
+            pyautogui.hotkey(*desktop_keys[cmd])
+            reply = "Done."
 
-        if cmd in volume_commands:
+        volume_commands = {
+            "increase volume": "volumeup", "volume up": "volumeup",
+            "decrease volume": "volumedown", "volume down": "volumedown",
+            "mute volume": "volumemute", "unmute volume": "volumemute",
+        }
+        if reply is None and cmd in volume_commands:
             pyautogui.press(volume_commands[cmd])
             reply = "Volume command completed."
 
-        # Screenshot
-        if cmd in ("take screenshot", "capture screen", "screenshot"):
+        if reply is None and cmd in ("take screenshot", "capture screen", "screenshot"):
             folder = Path.home() / "Pictures"
-            folder.mkdir(exist_ok=True)
-            filename = folder / (
-                "SANJAYBOT_" + datetime.now().strftime("%Y%m%d_%H%M%S") + ".png"
-            )
+            folder.mkdir(parents=True, exist_ok=True)
+            filename = folder / ("SANJAYBOT_" + datetime.now().strftime("%Y%m%d_%H%M%S") + ".png")
             pyautogui.screenshot().save(str(filename))
-            reply = "Screenshot saved in your Pictures folder."
-        if cmd in (
-                    "open browser",
-                    "launch browser",
-                    "start browser",
-                    "open internet",
-                    "open web browser"
-                ):
-                    webbrowser.open("https://www.google.com")
-                    reply = "Opening your web browser."
-        
-                # Open a website in the browser
-        if cmd.startswith("go to "):
-                    website = cmd.replace("go to ", "", 1).strip()
-        
-                    if website:
-                        if not website.startswith(("http://", "https://")):
-                            website = "https://" + website
-        
-                        webbrowser.open(website)
-                        reply = f"Opening {website}."
-        # Current time
-        if cmd in ("what time is it", "tell me the time"):
+            reply = f"Screenshot saved as {filename.name} in your Pictures folder."
+
+        if reply is None and cmd in ("what time is it", "tell me the time"):
             reply = "The time is " + datetime.now().strftime("%I:%M %p")
 
         if reply is None:
@@ -529,7 +583,7 @@ class Assistant(QMainWindow):
         self.bus.assistant.emit(reply)
         self.speak(reply)
         return True
-        
+
     def speak(self, text):
         if self.kokoro is None:
             self.bus.status.emit("Kokoro voice model not ready")
