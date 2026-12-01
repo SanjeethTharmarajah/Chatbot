@@ -42,6 +42,8 @@ Install Visual C++  for windows from following link
 
 https://aka.ms/vc14/vc_redist.x64.exe?utm_source=chatgpt.com
 
+Then restart your computer and search in windows search bar advanced system settings and enable developer mode
+
 ONCE INSTALLING IS COMPLETE
 
 Open START_ASSISTANT.bat in windows and start speaking by clicking the allien and round circle means assistant is listening to your voice
