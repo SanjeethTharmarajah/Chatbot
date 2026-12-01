@@ -40,7 +40,10 @@ SYSTEM_PROMPT = (
     "You are SANJAYBOT, a helpful, friendly desktop AI assistant. "
     "Speak naturally and conversationally. Keep spoken answers concise unless "
     "the user asks for detail. Never claim to have performed an action unless "
-    "this program actually did it."
+    "this program actually did it. "
+    "For current facts, recent events, or facts you cannot confidently answer, "
+    "respond with [NEED_WEB_SEARCH] followed by a short search query. "
+    "Never pretend you searched the internet if no search was performed."
 )
 
 class Bus(QObject):
@@ -436,8 +439,22 @@ class Assistant(QMainWindow):
                 return
             if self.handle_computer_command(phrase):
                 return
-            self.bus.status.emit("Thinking locally...")
-            answer = self.ask_local_llm(phrase)
+
+            # Search the internet when explicitly requested or when the local
+            # model says it needs up-to-date information.
+            search_query = self.extract_web_search_query(phrase)
+            if search_query:
+                answer = self.answer_from_web(search_query)
+            else:
+                self.bus.status.emit("Thinking locally...")
+                answer = self.ask_local_llm(phrase)
+                marker = "[NEED_WEB_SEARCH]"
+                if marker in answer:
+                    search_query = answer.split(marker, 1)[1].strip() or phrase
+                    answer = self.answer_from_web(search_query)
+                elif self.answer_is_uncertain(answer):
+                    answer = self.answer_from_web(phrase)
+
             self.bus.assistant.emit(answer)
             self.speak(answer)
         except Exception as e:
@@ -446,6 +463,68 @@ class Assistant(QMainWindow):
             self.busy.clear()
             if not self.stop_event.is_set():
                 self.bus.status.emit("Listening — speak naturally")
+
+
+    @staticmethod
+    def extract_web_search_query(phrase):
+        """Return a query only for explicit spoken web-search requests."""
+        text = phrase.strip()
+        patterns = (
+            r"^(?:search (?:the )?(?:web|internet|google) for|google search for|"
+            r"look up|find (?:this )?online|search online for)\s+(.+)$",
+            r"^(?:what is the latest on|latest news about|news about)\s+(.+)$",
+        )
+        for pattern in patterns:
+            match = re.match(pattern, text, re.I)
+            if match:
+                return match.group(1).strip().rstrip(" .!?")
+        # Freshness-sensitive questions should be checked online automatically.
+        if re.search(r"\b(latest|today|right now|currently|this week|recent news|current price|2026 news)\b", text, re.I):
+            return text
+        return None
+
+    @staticmethod
+    def answer_is_uncertain(answer):
+        """Catch common local-model fallback phrases and try a web search."""
+        return bool(re.search(
+            r"\b(i (?:don't|do not) know|i am not sure|i'm not sure|"
+            r"i cannot verify|i can't verify|i don't have access to|"
+            r"my knowledge (?:is|may be) limited|i cannot provide current)\b",
+            answer, re.I
+        ))
+
+    def answer_from_web(self, query):
+        """Search public web results and ask Ollama to summarize them."""
+        self.bus.status.emit("Searching the internet for: " + query[:70])
+        try:
+            from ddgs import DDGS
+        except ImportError:
+            raise RuntimeError("Internet search package is missing. Install it with: python -m pip install -U ddgs")
+
+        try:
+            results = list(DDGS().text(query, max_results=6))
+        except Exception as exc:
+            raise RuntimeError("Internet search failed: " + str(exc))
+
+        if not results:
+            return "I searched the internet but could not find useful results. Please try rephrasing your question."
+
+        snippets = []
+        for i, item in enumerate(results, 1):
+            title = str(item.get("title", "Untitled"))[:240]
+            body = str(item.get("body", ""))[:900]
+            url = str(item.get("href", ""))[:500]
+            snippets.append(f"{i}. {title}\n{body}\nSource: {url}")
+        context = "\n\n".join(snippets)
+        prompt = (
+            "Answer the user's question using the web search results below. "
+            "Be concise and speak naturally. Prioritize agreement between sources. "
+            "If the results do not support an answer, say so; do not invent facts. "
+            "Mention the source website names in the answer.\n\n"
+            f"User question: {query}\n\nWEB SEARCH RESULTS:\n{context}"
+        )
+        self.bus.status.emit("Reading search results and preparing an answer...")
+        return self.ask_local_llm(prompt)
 
     def ask_local_llm(self, prompt):
         self.history.append({"role": "user", "content": prompt})
@@ -540,17 +619,6 @@ class Assistant(QMainWindow):
             url, reply = sites[cmd]
             webbrowser.open(url)
 
-        search_prefixes = ("search google for ", "google search for ", "search the web for ")
-        if reply is None:
-            for prefix in search_prefixes:
-                if cmd.startswith(prefix):
-                    query = original[len(prefix):].strip()
-                    if query:
-                        webbrowser.open(
-                            "https://www.google.com/search?q=" + urllib.parse.quote_plus(query)
-                        )
-                        reply = f"Searching Google for {query}."
-                    break
 
         # Browser tab controls (Chrome, Edge, Firefox and most Chromium browsers).
         browser_hotkeys = {
