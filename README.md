@@ -15,6 +15,7 @@ REQUIREMENTS
 - Windows 10 or Windows 11
 - Python 3.11 (64-bit) installed from python.org
 - Working microphone and speakers
+- 16 GB RAM AND 3.2 GHZ Processor
 
 DOWNLOAD PYTHON 11 at following link
 https://www.python.org/downloads/release/python-3110/
