@@ -3,12 +3,31 @@ Floating Alien Voice Assistant for Windows 10/11.
 Transparent, frameless, always-on-top desktop avatar; click to pause/resume listening,
 right-click for controls. Uses local Whisper, Ollama and Kokoro.
 """
-import os
+import os, sys
+from pathlib import Path
 os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
 
-import sys, time, queue, threading, re, webbrowser, urllib.parse, subprocess, shutil
+
+def resource_path(*parts):
+    """Return a resource path for both normal Python and PyInstaller builds."""
+    root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    return root.joinpath(*parts)
+
+
+# These MUST be set before huggingface_hub / transformers / kokoro are imported
+# (it reads them once at import time). Setting them later, as the old code did
+# inside load_models(), is silently ignored, so the bundled Kokoro files were
+# never found in the built EXE.
+if getattr(sys, "frozen", False):
+    _bundled_cache = str(resource_path("kokoro_cache"))
+    os.environ["HF_HOME"] = _bundled_cache
+    os.environ["HF_HUB_CACHE"] = _bundled_cache
+    os.environ["HUGGINGFACE_HUB_CACHE"] = _bundled_cache
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
+import time, queue, threading, re, webbrowser, urllib.parse, subprocess, shutil, traceback
 from datetime import datetime
-from pathlib import Path
 
 import numpy as np
 import requests
@@ -20,11 +39,22 @@ from PySide6.QtCore import Qt, QTimer, Signal, QObject, QPoint
 from PySide6.QtGui import QPainter, QPixmap, QColor, QPen, QBrush, QRadialGradient
 from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QMenu
 import librosa
-AVATAR_IMAGE = Path(__file__).with_name("babyallien.png")
+
+
+def detach_windows_console():
+    """Detach only this process from an attached console; cannot close its parent shell."""
+    if os.name == "nt":
+        try:
+            import ctypes
+            ctypes.windll.kernel32.FreeConsole()
+        except Exception:
+            pass
+AVATAR_IMAGE = resource_path("babyallien.png")
+WHISPER_MODEL_PATH = resource_path("whisper_model")
 
 OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
 OLLAMA_MODEL = "llama3.2:3b"
-WHISPER_MODEL = "base.en"
+WHISPER_MODEL = str(WHISPER_MODEL_PATH)
 WHISPER_DEVICE = "cpu"
 WHISPER_COMPUTE = "int8"
 MIC_RATE = 16000
@@ -46,6 +76,63 @@ SYSTEM_PROMPT = (
     "Never pretend you searched the internet if no search was performed."
 )
 
+def log(*args):
+    """print() that never raises, even when no console/stdout is attached."""
+    try:
+        print(*args, flush=True)
+    except Exception:
+        pass
+
+
+def find_kokoro_files():
+    """Locate the bundled Kokoro config, weights and voice; None if not found."""
+    for cache in (resource_path("kokoro_cache"), resource_path(".build_hf_cache")):
+        snaps = cache / "models--hexgrad--Kokoro-82M" / "snapshots"
+        if not snaps.is_dir():
+            continue
+        for snap in sorted(snaps.iterdir()):
+            cfg = snap / "config.json"
+            mdl = snap / "kokoro-v1_0.pth"
+            voice = snap / "voices" / (TTS_VOICE + ".pt")
+            if cfg.is_file() and mdl.is_file() and voice.is_file():
+                return cfg, mdl, voice
+    return None
+
+
+def find_ollama_exe():
+    exe = shutil.which("ollama")
+    if exe:
+        return exe
+    for base in (os.environ.get("LOCALAPPDATA", ""), os.environ.get("ProgramFiles", "")):
+        if not base:
+            continue
+        for sub_path in (("Programs", "Ollama"), ("Ollama",)):
+            candidate = Path(base).joinpath(*sub_path, "ollama.exe")
+            if candidate.is_file():
+                return str(candidate)
+    return None
+
+
+def kill_process_tree(proc):
+    """Kill a process we started AND everything it spawned (ollama runner etc.)."""
+    if proc is None or proc.poll() is not None:
+        return
+    try:
+        if os.name == "nt":
+            subprocess.run(
+                ["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL, timeout=8,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        else:
+            proc.terminate()
+    except Exception:
+        try:
+            proc.kill()
+        except Exception:
+            pass
+
+
 class Bus(QObject):
     status = Signal(str)
     user = Signal(str)
@@ -55,6 +142,8 @@ class Bus(QObject):
     listening = Signal(bool)
     speaking = Signal(bool)
     ready = Signal()
+    quit_requested = Signal()
+    resume_requested = Signal()
 
 class FloatingAlien(QWidget):
     """Transparent image-only desktop avatar with audio-reactive mouth."""
@@ -234,7 +323,7 @@ class StatusBalloon(QWidget):
         fm = self.fontMetrics()
         rect = fm.boundingRect(0, 0, 270, 1000,
                                Qt.TextFlag.TextWordWrap, self.message)
-        height = max(68, min(116, rect.height() + 34))
+        height = max(68, min(190, rect.height() + 34))
         self.setFixedSize(300, height)
 
     def paintEvent(self, event):
@@ -269,6 +358,11 @@ class StatusBalloon(QWidget):
 class Assistant(QMainWindow):
     def __init__(self):
         super().__init__()
+        self._closing = False
+        self._shutdown_done = False
+        self._owned_procs = []      # processes this app started (ollama serve/pull)
+        self.setup_error = None
+        self.tts_voice = TTS_VOICE
         self.setWindowTitle("SANJAYBOT Floating Alien")
         self.setWindowFlags(
             Qt.WindowType.FramelessWindowHint |
@@ -284,13 +378,15 @@ class Assistant(QMainWindow):
 
         self.bus = Bus()
         self.bus.status.connect(self.set_status)
-        self.bus.user.connect(lambda s: print("YOU:", s, flush=True))
-        self.bus.assistant.connect(lambda s: print("ALIEN:", s, flush=True))
+        self.bus.user.connect(lambda s: log("YOU:", s))
+        self.bus.assistant.connect(lambda s: log("ALIEN:", s))
         self.bus.error.connect(self.add_error)
         self.bus.audio_level.connect(self.robot.set_level)
         self.bus.listening.connect(lambda active: self.robot.set_state(listening=active))
         self.bus.speaking.connect(lambda active: self.robot.set_state(talking=active))
         self.bus.ready.connect(self.on_models_ready)
+        self.bus.quit_requested.connect(self.close)
+        self.bus.resume_requested.connect(self.start_listener)
 
         self.whisper = None
         self.kokoro = None
@@ -328,12 +424,15 @@ class Assistant(QMainWindow):
             self.close()
 
     def set_status(self, value):
+        if getattr(self, "_closing", False):
+            return
         value = str(value)
         self.setToolTip(value)
         self.robot.setToolTip(value)
         if hasattr(self, "balloon"):
             self._position_balloon()
-            self.balloon.show_message(value)
+            sticky = value.startswith(("Setup required", "Problem"))
+            self.balloon.show_message(value, 60000 if sticky else 4200)
 
     def _position_balloon(self):
         if not hasattr(self, "balloon"):
@@ -357,7 +456,7 @@ class Assistant(QMainWindow):
         self._position_balloon()
 
     def add_error(self, value):
-        print("ASSISTANT ERROR:", value, flush=True)
+        log("ASSISTANT ERROR:", value)
         self.set_status("Problem: " + str(value))
 
     def on_models_ready(self):
@@ -367,22 +466,114 @@ class Assistant(QMainWindow):
     def load_models(self):
         try:
             self.bus.status.emit("Loading local Whisper...")
+            if not (Path(WHISPER_MODEL) / "model.bin").is_file():
+                raise FileNotFoundError("Whisper model not found at " + WHISPER_MODEL)
             from faster_whisper import WhisperModel
             self.whisper = WhisperModel(WHISPER_MODEL, device=WHISPER_DEVICE,
                                         compute_type=WHISPER_COMPUTE)
+            if self._closing:
+                return
             self.bus.status.emit("Loading Kokoro voice...")
-            from kokoro import KPipeline
-            self.kokoro = KPipeline(lang_code="a")
-            self.bus.status.emit("Checking local Ollama...")
-            r = requests.get("http://127.0.0.1:11434/api/tags", timeout=5)
-            r.raise_for_status()
-            available = [m.get("name", "") for m in r.json().get("models", [])]
-            if not any(x == OLLAMA_MODEL or x.startswith(OLLAMA_MODEL + ":") for x in available):
-                raise RuntimeError(f"Missing Ollama model. Run: ollama pull {OLLAMA_MODEL}")
+            self.kokoro = self.load_kokoro()
+            if self._closing:
+                return
+            self.ensure_ollama_ready()
+            if self._closing:
+                return
             self.bus.ready.emit()
         except Exception as e:
-            self.bus.error.emit(str(e))
-            self.bus.status.emit("Setup required — right-click for Exit")
+            if self._closing:
+                return
+            # Full traceback goes to sanjaybot.log; the balloon shows the real reason
+            # instead of a bare "Setup required".
+            log("SETUP ERROR:")
+            try:
+                traceback.print_exc()
+            except Exception:
+                pass
+            reason = (type(e).__name__ + ": " + str(e)).strip()[:230]
+            self.setup_error = "Setup required - " + reason + "  (full details: sanjaybot.log)"
+            self.bus.status.emit(self.setup_error)
+
+    def load_kokoro(self):
+        """Load Kokoro from the files bundled in the EXE (no network, no cache lookup)."""
+        from kokoro import KPipeline
+        files = find_kokoro_files()
+        if files:
+            try:
+                from kokoro import KModel
+                cfg, mdl, voice = files
+                kmodel = KModel(config=str(cfg), model=str(mdl)).eval()
+                pipeline = KPipeline(lang_code="a", model=kmodel)
+                if "," not in str(voice):      # kokoro splits voice names on commas
+                    self.tts_voice = str(voice)
+                log("Kokoro loaded from bundled files:", mdl)
+                return pipeline
+            except Exception:
+                log("Loading bundled Kokoro files failed, falling back to default loader:")
+                traceback.print_exc()
+        return KPipeline(lang_code="a")
+
+    def ensure_ollama_ready(self):
+        """Start Ollama quietly if needed and pull the configured model on first run.
+        Anything started here is remembered so it can be shut down when the GUI exits."""
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        self.bus.status.emit("Checking Ollama...")
+        try:
+            response = requests.get("http://127.0.0.1:11434/api/tags", timeout=3)
+            response.raise_for_status()
+        except Exception:
+            ollama_exe = find_ollama_exe()
+            if not ollama_exe:
+                raise RuntimeError(
+                    "Ollama is not installed. Install Ollama for Windows, then restart SANJAYBOT."
+                )
+            serve = subprocess.Popen(
+                [ollama_exe, "serve"],
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL, creationflags=flags, close_fds=True
+            )
+            self._owned_procs.append(serve)
+            last_error = None
+            for _ in range(45):
+                if self._closing:
+                    return
+                try:
+                    response = requests.get("http://127.0.0.1:11434/api/tags", timeout=2)
+                    response.raise_for_status()
+                    break
+                except Exception as exc:
+                    last_error = exc
+                    time.sleep(1)
+            else:
+                raise RuntimeError("Ollama did not start. " + str(last_error))
+
+        available = [m.get("name", "") for m in response.json().get("models", [])]
+        if not any(name == OLLAMA_MODEL or name.startswith(OLLAMA_MODEL + ":") for name in available):
+            ollama_exe = find_ollama_exe()
+            if not ollama_exe:
+                raise RuntimeError("Ollama is running, but its command-line program could not be found.")
+            self.bus.status.emit("Downloading AI model " + OLLAMA_MODEL + " (first run)...")
+            pull = subprocess.Popen(
+                [ollama_exe, "pull", OLLAMA_MODEL],
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT, text=True, encoding="utf-8",
+                errors="replace", creationflags=flags
+            )
+            self._owned_procs.append(pull)
+            try:
+                output, _ = pull.communicate(timeout=1800)
+            except subprocess.TimeoutExpired:
+                kill_process_tree(pull)
+                raise RuntimeError("Downloading the AI model took too long.")
+            finally:
+                if pull in self._owned_procs:
+                    self._owned_procs.remove(pull)
+            if self._closing:
+                return
+            if pull.returncode != 0:
+                raise RuntimeError("Could not download Ollama model: " + (output or "")[-1200:])
+        self.bus.status.emit("Ollama is ready.")
 
     def toggle_listening(self):
         if self.listener and self.listener.is_alive():
@@ -394,7 +585,7 @@ class Assistant(QMainWindow):
 
     def start_listener(self):
         if self.whisper is None:
-            self.bus.status.emit("Speech models are still loading")
+            self.bus.status.emit(self.setup_error or "Speech models are still loading")
             return
         self.stop_event.clear()
         self.listener = ContinuousListener(self.handle_utterance, self.handle_level, self.stop_event)
@@ -432,10 +623,10 @@ class Assistant(QMainWindow):
                 self.bus.listening.emit(False)
                 return
             if cmd in ("start listening", "resume listening"):
-                QTimer.singleShot(0, self.start_listener)
+                self.bus.resume_requested.emit()
                 return
             if cmd in ("goodbye", "exit assistant", "shut down assistant"):
-                QTimer.singleShot(0, self.close)
+                self.bus.quit_requested.emit()
                 return
             if self.handle_computer_command(phrase):
                 return
@@ -461,7 +652,7 @@ class Assistant(QMainWindow):
             self.bus.error.emit(str(e))
         finally:
             self.busy.clear()
-            if not self.stop_event.is_set():
+            if not self.stop_event.is_set() and not self._closing:
                 self.bus.status.emit("Listening — speak naturally")
 
 
@@ -753,7 +944,7 @@ class Assistant(QMainWindow):
 
             audio_parts = []
             for _, _, audio_chunk in self.kokoro(
-                text, voice=TTS_VOICE, speed=TTS_SPEED
+                text, voice=self.tts_voice, speed=TTS_SPEED
             ):
                 audio_parts.append(
                     np.asarray(audio_chunk, dtype=np.float32).reshape(-1)
@@ -825,16 +1016,72 @@ class Assistant(QMainWindow):
         sd.stop()
 
 
-    def closeEvent(self, event):
-        if hasattr(self, 'balloon'):
-            self.balloon.hide()
+    def shutdown_background(self):
+        """Stop everything that could outlive the window (idempotent)."""
+        if self._shutdown_done:
+            return
+        self._shutdown_done = True
+        self._closing = True
         self.stop_event.set()
+        self.stop_requested = True
+        for proc in list(self._owned_procs):      # ollama serve / pull started by us
+            kill_process_tree(proc)
+        self._owned_procs.clear()
+
+    def closeEvent(self, event):
+        self._closing = True
+
+        # Stop the microphone loop before the Qt application disappears.
+        self.stop_event.set()
+
+        # Stop audio playback and release the PortAudio stream/device.
         self.stop_speaking()
+        stream = getattr(self, "tts_stream", None)
+        if stream is not None:
+            try:
+                stream.stop()
+            except Exception:
+                pass
+            try:
+                stream.close()
+            except Exception:
+                pass
+        self.tts_stream = None
+
+        # Give the listener a moment to leave its InputStream context.
+        listener = getattr(self, "listener", None)
+        if listener is not None and listener.is_alive():
+            try:
+                listener.join(timeout=1.0)
+            except Exception:
+                pass
+
+        if hasattr(self, "balloon"):
+            self.balloon.hide()
+            self.balloon.close()
+
+        if hasattr(self, "robot") and hasattr(self.robot, "anim"):
+            self.robot.anim.stop()
+
         event.accept()
+        # The status balloon is a separate window; make sure it cannot keep Qt alive.
+        QTimer.singleShot(0, lambda: QApplication.instance().quit())
+
 
 if __name__ == "__main__":
+    detach_windows_console()
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(True)
     win = Assistant()
     win.show()
-    sys.exit(app.exec())
+    exit_code = app.exec()
+
+    # GUI is gone: stop anything we launched, then terminate the process outright so
+    # no hidden background threads (model loading, audio, torch) can keep it alive.
+    win.shutdown_background()
+    try:
+        sys.stdout.flush()
+        sys.stderr.flush()
+    except Exception:
+        pass
+    os._exit(exit_code)
