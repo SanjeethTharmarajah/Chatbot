@@ -1,37 +1,14 @@
 """
 Floating Alien Voice Assistant for Windows 10/11.
 Transparent, frameless, always-on-top desktop avatar; click to pause/resume listening,
-right-click for controls. Uses Faster-Whisper, CMU Sphinx fallback, Ollama and Kokoro.
+right-click for controls. Uses local Whisper, Ollama and Kokoro.
 """
 import os
-import sys
-import time
-import queue
-import threading
-import re
-import webbrowser
-import urllib.parse
-import subprocess
-import shutil
+os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
+
+import sys, time, queue, threading, re, webbrowser, urllib.parse, subprocess, shutil
 from datetime import datetime
 from pathlib import Path
-
-# Resolve resources correctly in both normal Python and PyInstaller builds.
-APP_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
-if getattr(sys, "frozen", False):
-    KOKORO_CACHE_DIR = APP_DIR / "kokoro_cache"
-else:
-    project_dir = Path(__file__).resolve().parent
-    bundled_cache = project_dir / ".build_hf_cache"
-    KOKORO_CACHE_DIR = bundled_cache if bundled_cache.exists() else None
-
-# Set Hugging Face cache variables BEFORE importing Kokoro/Hugging Face.
-if KOKORO_CACHE_DIR is not None:
-    os.environ["HF_HUB_CACHE"] = str(KOKORO_CACHE_DIR)
-    os.environ["HF_HUB_OFFLINE"] = "1"
-    os.environ["TRANSFORMERS_OFFLINE"] = "1"
-
-os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
 
 import numpy as np
 import requests
@@ -43,17 +20,13 @@ from PySide6.QtCore import Qt, QTimer, Signal, QObject, QPoint
 from PySide6.QtGui import QPainter, QPixmap, QColor, QPen, QBrush, QRadialGradient
 from PySide6.QtWidgets import QApplication, QMainWindow, QWidget, QMenu
 import librosa
-AVATAR_IMAGE = APP_DIR / "babyallien.png"
+AVATAR_IMAGE = Path(__file__).with_name("babyallien.png")
 
 OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
 OLLAMA_MODEL = "llama3.2:3b"
-WHISPER_MODEL_DIR = APP_DIR / "whisper_model"
-# Use the bundled model directory in the EXE; fall back to Hugging Face's
-# model name only when running from source without a downloaded local model.
-WHISPER_MODEL = str(WHISPER_MODEL_DIR) if WHISPER_MODEL_DIR.is_dir() else "base.en"
+WHISPER_MODEL = "base.en"
 WHISPER_DEVICE = "cpu"
 WHISPER_COMPUTE = "int8"
-ENABLE_SPHINX_FALLBACK = True
 MIC_RATE = 16000
 FRAME_MS = 20
 FRAME_SAMPLES = MIC_RATE * FRAME_MS // 1000
@@ -64,7 +37,7 @@ TTS_RATE = 24000
 TTS_VOICE = "af_sky"
 TTS_SPEED = 1.12
 SYSTEM_PROMPT = (
-    "You are SANJAYBOT, a helpful, friendly desktop AI assistant. "
+    "You are MILO, a helpful, friendly desktop AI assistant. "
     "Speak naturally and conversationally. Keep spoken answers concise unless "
     "the user asks for detail. Never claim to have performed an action unless "
     "this program actually did it. "
@@ -320,9 +293,6 @@ class Assistant(QMainWindow):
         self.bus.ready.connect(self.on_models_ready)
 
         self.whisper = None
-        self.model_load_finished = False
-        self.model_load_error = None
-        self.sphinx_decoder = None
         self.kokoro = None
         self.history = [{"role": "system", "content": SYSTEM_PROMPT}]
         self.stop_event = threading.Event()
@@ -396,69 +366,11 @@ class Assistant(QMainWindow):
 
     def load_models(self):
         try:
-            self.bus.status.emit("Loading bundled Whisper base.en model — first startup may take a little while...")
-            if getattr(sys, "frozen", False) and not WHISPER_MODEL_DIR.is_dir():
-                raise FileNotFoundError(
-                    f"Bundled Whisper model folder is missing: {WHISPER_MODEL_DIR}. "
-                    "Rebuild using the updated BUILD_EXE_KOKORO_FIXED.bat."
-                )
+            self.bus.status.emit("Loading local Whisper...")
             from faster_whisper import WhisperModel
             self.whisper = WhisperModel(WHISPER_MODEL, device=WHISPER_DEVICE,
-                                        compute_type=WHISPER_COMPUTE,
-                                        local_files_only=bool(getattr(sys, "frozen", False)))
-
-            # CMU Sphinx (PocketSphinx) is an optional offline fallback.
-            # Faster-Whisper remains the primary recognizer.
-            if ENABLE_SPHINX_FALLBACK:
-                try:
-                    self.bus.status.emit("Loading CMU Sphinx fallback...")
-                    from pocketsphinx import Decoder, get_model_path
-                    model_root = Path(get_model_path())
-                    # PocketSphinx distributions have used both a flat model
-                    # layout and a nested en-us/en-us layout; support either.
-                    def first_existing(paths, label):
-                        for candidate in paths:
-                            if candidate.exists():
-                                return candidate
-                        raise FileNotFoundError(f"CMU Sphinx {label} not found under {model_root}")
-
-                    hmm_path = first_existing(
-                        [model_root / "en-us", model_root / "en-us" / "en-us"], "acoustic model")
-                    dict_path = first_existing(
-                        [model_root / "cmudict-en-us.dict", model_root / "en-us" / "cmudict-en-us.dict"], "dictionary")
-                    lm_path = first_existing(
-                        [model_root / "en-us.lm.bin", model_root / "en-us" / "en-us.lm.bin"], "language model")
-                    sphinx_config = Decoder.default_config()
-                    sphinx_config.set_string("-hmm", str(hmm_path))
-                    sphinx_config.set_string("-dict", str(dict_path))
-                    sphinx_config.set_string("-lm", str(lm_path))
-                    self.sphinx_decoder = Decoder(sphinx_config)
-                except Exception as sphinx_error:
-                    self.sphinx_decoder = None
-                    self.bus.status.emit("CMU Sphinx unavailable; Faster-Whisper only")
-                    print("CMU Sphinx fallback unavailable:", sphinx_error, flush=True)
-
-            self.bus.status.emit("Checking bundled Kokoro af_sky voice...")
-            from huggingface_hub import hf_hub_download
-            try:
-                voice_file = hf_hub_download(
-                    repo_id="hexgrad/Kokoro-82M",
-                    filename=f"voices/{TTS_VOICE}.pt",
-                    local_files_only=True,
-                )
-            except Exception as voice_error:
-                raise RuntimeError(
-                    f"Kokoro voice '{TTS_VOICE}' is not available in the local "
-                    f"Hugging Face cache. Build/download the cache first. "
-                    f"Details: {voice_error}"
-                ) from voice_error
-
-            if not Path(voice_file).is_file():
-                raise FileNotFoundError(
-                    f"Kokoro voice file was not found: {voice_file}"
-                )
-
-            self.bus.status.emit(f"Loading Kokoro voice {TTS_VOICE}...")
+                                        compute_type=WHISPER_COMPUTE)
+            self.bus.status.emit("Loading Kokoro voice...")
             from kokoro import KPipeline
             self.kokoro = KPipeline(lang_code="a")
             self.bus.status.emit("Checking local Ollama...")
@@ -467,13 +379,10 @@ class Assistant(QMainWindow):
             available = [m.get("name", "") for m in r.json().get("models", [])]
             if not any(x == OLLAMA_MODEL or x.startswith(OLLAMA_MODEL + ":") for x in available):
                 raise RuntimeError(f"Missing Ollama model. Run: ollama pull {OLLAMA_MODEL}")
-            self.model_load_finished = True
             self.bus.ready.emit()
         except Exception as e:
-            self.model_load_error = str(e)
-            self.model_load_finished = True
             self.bus.error.emit(str(e))
-            self.bus.status.emit("Model loading failed — right-click for Exit")
+            self.bus.status.emit("Setup required — right-click for Exit")
 
     def toggle_listening(self):
         if self.listener and self.listener.is_alive():
@@ -485,11 +394,7 @@ class Assistant(QMainWindow):
 
     def start_listener(self):
         if self.whisper is None:
-            if self.model_load_finished:
-                detail = self.model_load_error or "Unknown model-loading error"
-                self.bus.status.emit("Speech model failed to load: " + detail[:150])
-            else:
-                self.bus.status.emit("Speech model is still loading — please wait")
+            self.bus.status.emit("Speech models are still loading")
             return
         self.stop_event.clear()
         self.listener = ContinuousListener(self.handle_utterance, self.handle_level, self.stop_event)
@@ -510,57 +415,12 @@ class Assistant(QMainWindow):
         self.busy.set()
         threading.Thread(target=self.process_audio, args=(audio,), daemon=True).start()
 
-
-    def transcribe_audio(self, audio):
-        """Use Faster-Whisper first, then CMU Sphinx if Whisper fails or returns blank."""
-        whisper_error = None
-        if self.whisper is not None:
-            try:
-                self.bus.status.emit("Transcribing with Faster-Whisper...")
-                segments, _ = self.whisper.transcribe(
-                    audio, language="en", vad_filter=True,
-                    beam_size=5, condition_on_previous_text=False
-                )
-                phrase = " ".join(segment.text.strip() for segment in segments).strip()
-                if phrase:
-                    self.bus.status.emit("Recognized with Faster-Whisper")
-                    return phrase
-            except Exception as exc:
-                whisper_error = exc
-                print("Faster-Whisper error:", exc, flush=True)
-
-        if self.sphinx_decoder is not None:
-            try:
-                self.bus.status.emit("Trying CMU Sphinx offline recognition...")
-                pcm = np.clip(np.asarray(audio, dtype=np.float32) * 32767,
-                              -32768, 32767).astype(np.int16)
-                decoder = self.sphinx_decoder
-                decoder.start_utt()
-                decoder.process_raw(pcm.tobytes(), False, True)
-                decoder.end_utt()
-                hypothesis = decoder.hyp()
-                phrase = hypothesis.hypstr.strip() if hypothesis else ""
-                if phrase:
-                    self.bus.status.emit("Recognized with CMU Sphinx")
-                    return phrase
-            except Exception as exc:
-                print("CMU Sphinx error:", exc, flush=True)
-                try:
-                    self.sphinx_decoder.end_utt()
-                except Exception:
-                    pass
-                if whisper_error is None:
-                    whisper_error = exc
-
-        if whisper_error is not None:
-            raise RuntimeError(f"Speech recognition failed: {whisper_error}")
-        return ""
-
     def process_audio(self, audio):
         try:
-            phrase = self.transcribe_audio(audio)
+            self.bus.status.emit("Transcribing...")
+            segments, _ = self.whisper.transcribe(audio, language="en", vad_filter=True)
+            phrase = " ".join(s.text.strip() for s in segments).strip()
             if not phrase:
-                self.bus.status.emit("I didn't catch that — please try again")
                 return
             self.bus.user.emit(phrase)
             cmd = phrase.lower().strip(" .!?")
@@ -966,20 +826,11 @@ class Assistant(QMainWindow):
 
 
     def closeEvent(self, event):
-        """Stop background activity and exit the app when the alien GUI closes."""
         if hasattr(self, 'balloon'):
             self.balloon.hide()
-
-        # Signal all background workers to stop and stop any current audio.
-        if hasattr(self, 'stop_event'):
-            self.stop_event.set()
+        self.stop_event.set()
         self.stop_speaking()
-
         event.accept()
-        app = QApplication.instance()
-        if app is not None:
-            app.setQuitOnLastWindowClosed(True)
-            app.quit()
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
