@@ -1,0 +1,22 @@
+# SANJAYBOT Floating Alien Voice Assistant
+# Recommended: 64-bit Python 3.11 or 3.12 on Windows 10/11.
+# Install with: python -m pip install -r requirements.txt
+
+# GUI and desktop interaction
+PySide6>=6.7,<7
+PyAutoGUI>=0.9.54,<1
+
+# Audio input/output and voice activity detection
+numpy>=1.26.4,<3
+sounddevice>=0.4.7,<1
+webrtcvad-wheels>=2.0.14,<3
+
+# Speech recognition and text-to-speech
+faster-whisper>=1.1,<2
+pocketsphinx>=5.0.4,<6
+kokoro>=0.9.4,<1
+librosa>=0.10.2,<1
+
+# Local Ollama HTTP API and internet search
+requests>=2.32,<3
+ddgs>=9,<10

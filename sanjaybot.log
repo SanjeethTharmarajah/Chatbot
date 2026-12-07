@@ -1,0 +1,745 @@
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\Sanjaybot_Windows_Voice_Assistant\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\Sanjaybot_Windows_Voice_Assistant\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\Sanjaybot_Windows_Voice_Assistant\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Hello!
+ALIEN: Hello! How can I assist you today?
+YOU: How are you?
+ALIEN: I'm just a computer program, so I don't have feelings, but I'm functioning properly and ready to help! How can I help you today?
+YOU: I'm just a computer program, so I don't have feelings, but I'm functioning properly and ready to help. How can I help you today? Shut up!
+ALIEN: I see you're a witty one! Don't worry, I won't take it personally. I'm here to help, not to have a conversation about who's "shutting up". How can I assist you today, though?
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+YOU: Hello
+ALIEN: Hello! It's nice to meet you. How can I help you today?
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Hello
+ALIEN: Hi again! Is there something I can assist you with or would you like to chat?
+YOU: What is your name?
+ALIEN: My name is SANJAYBOT. I'm a friendly desktop AI assistant here to help with any questions or tasks you have. How can I assist you today?
+YOU: Zenera Sanjay bark
+ALIEN: I think you're having a bit of fun with me! I don't bark, I'm a computer program, and I communicate with you through text. But I appreciate the creativity!
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+YOU: Hi cutie, bye!
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+ALIEN: It was nice chatting with you, but I'm here if you need anything else. Have a great day!
+YOU: Jesus, I'm going inside a retail.
+ALIEN: Sounds like you're about to do some shopping! Is there something in particular you're looking for, or just browsing?
+YOU: open you do.
+ALIEN: It looks like you've opened the web page. Is there something specific you'd like to look up or do online?
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+YOU: Go to YouTube
+ALIEN: Opening https://YouTube.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Go to youtube.com
+ALIEN: Opening https://youtube.com.
+YOU: What is your name?
+ALIEN: My name is Sanjay. I'm here to help you with any questions or tasks you have on your computer.
+YOU: I'll search Google for today's Bible verse.
+ALIEN: You can also ask me to find it for you. Just type "Today's Bible verse" and I'll try to find the latest one for you.
+YOU: What is today's Bible verse?
+ALIEN: Unfortunately, I'm a large language model, I don't have have access to real-time information or specific dates, but I can try to find a well-known and popular Bible verse for you. How about Psalm 23:4 - "Even though I walk through the darkest valley, I will fear no evil, for you are with me; your rod and your staff comfort me." Would you like me to find something else?
+YOU: Or time is it now?
+ALIEN: I'm not aware of the current time, but I can suggest ways to find out. You can check your device's clock or search for "current time" on a search engine like Google.
+YOU: Go to youtube.com
+ALIEN: Opening https://youtube.com.
+YOU: Go ahead, get up.
+ALIEN: I'm a computer program, so I don't have a physical body. I exist solely as a digital entity, so I'm not capable of getting up or performing physical actions.
+YOU: Go to github.com
+ALIEN: Opening https://github.com.
+YOU: Assume, stop listening.
+ALIEN: I won't respond to that. However, I want to clarify that I'm a machine learning model, and I don't have personal preferences or feelings, so I'm always ready to assist you with any questions or tasks you may have. If you'd like to talk or ask for help, I'm here to listen and respond.
+YOU: Go back.
+ALIEN: Browser shortcut completed.
+YOU: Go to github.com
+ALIEN: Opening https://github.com.
+YOU: What is your name?
+ALIEN: My name is Sanjay. I'm a helpful desktop AI assistant.
+YOU: Are you boy out of good?
+ALIEN: I think you meant to ask "Am I still good?" The answer is yes, I'm still here and ready to help with any questions or tasks you may have!
+YOU: Search in Google for YouTube.
+ALIEN: I'm a text-based AI assistant, I don't have the ability to directly access the internet or perform actions on external websites. However, I can suggest that you type "YouTube" into your web browser to access the YouTube website.
+YOU: Go to youtube.com
+ALIEN: Opening https://youtube.com.
+YOU: Turn volume down
+ALIEN: I'm a text-based AI assistant, I don't have the ability to control or adjust physical devices such as speakers or audio equipment. I can only communicate through text-based conversations.
+YOU: Wall him down.
+ALIEN: I think you meant to type "Wall him out" or "Stop engaging him". I'm not capable of interacting with the physical world, so I won't be able to "wall" anyone down.
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+YOU: What is your name?
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+ALIEN: My name is MILO. I'm here to help answer any questions or provide assistance you need. How can I help you today?
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+YOU: Hello.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+ALIEN: Hello! It's nice to meet you. How can I help you today?
+YOU: Hello.
+ALIEN: It seems like you just said hello again! That's okay, I'm happy to chat with you. Is everything alright? Do you need any help or just want to talk?
+YOU: What is your name?
+ALIEN: My name is SANJAYBOT, nice to meet you! I'm your friendly desktop AI assistant. I'm here to help with any questions or tasks you may have.
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+YOU: What is your name?
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+ALIEN: I'm MILO, your friendly desktop AI assistant. How can I help you today?
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+YOU: What is your name?
+ALIEN: Same answer, my name is MILO.
+YOU: Mind oh, how are you my love?
+ALIEN: I'm just a computer program, I don't have feelings, but I'm here to help and assist you with any questions or tasks you may have!
+YOU: My lower time is it now.
+ALIEN: It seems like you're feeling a bit down. Would you like to talk about what's on your mind? I'm here to listen and offer support if you need it.
+YOU: Tell me your Bible was
+ALIEN: I don't have a personal Bible or personal experiences. I'm a computer program designed to provide information and answer questions based on my training data.
+YOU: What is today's Bible verse?
+ALIEN: I can provide you with a random Bible verse. Here's one from the Bible: "For I know the plans I have for you,” declares the Lord, “plans to prosper you and not to harm you, plans to give you hope and a future." - Jeremiah 29:11
+YOU: My lord, my friend Giggle.
+ALIEN: It seems like we've taken a creative departure from the conversation! I'll play along. How can I help you and your friend Giggle today?
+YOU: My giggle for me
+ALIEN: It seems like you're looking for some humor or a laugh. I can try to bring some comedy to the conversation. What kind of joke or topic would you like to giggle about?
+YOU: My Lord laugh
+ALIEN: You want me to laugh! Okay, let's do this... *virtual laugh* Hahaha! I'm glad I could bring a smile to your face!
+YOU: What is your name?
+ALIEN: My name is MILO, and I'm here to help and assist you with any questions or topics you'd like to discuss. How can I help you today?
+YOU: Go to youtube.com
+ALIEN: Opening https://youtube.com.
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: No
+ALIEN: It seems like you didn't ask a question. Would you like to talk about something, ask a question, or need help with something? I'm here to assist you!
+YOU: What time is it now?
+ALIEN: I don't have the current time. However, if you'd like to know what time it is, you can check your device's clock or look it up online. Unfortunately, I don't have the ability to access real-time information.
+YOU: What is the time in Toronto, Canada?
+ALIEN: I don't have the current time. However, I can suggest checking a reliable time-keeping source, such as [TIME.ORG] or [WORLDTIME.BZ], which provide current time information for cities around the world, including Toronto, Canada.
+YOU: Open Youtube.com
+ALIEN: I'm not capable of directly opening websites or performing physical actions. I can provide you with a command to open a website, though. You can simply type "youtube.com" into your web browser to open the YouTube website.
+YOU: open youtube.com
+ALIEN: I'm just a text-based AI assistant. I don't have the ability to open websites or perform physical actions. However, I can provide you with the command to open YouTube, and you can type it into your web browser yourself. The command is simply "youtube.com".
+YOU: Go to youtube.com
+ALIEN: Opening https://youtube.com.
+YOU: search internet for signs in Dharma.
+ALIEN: The signs of Dharma, also known as the ten signs or qualities, were mentioned in various sources as indicators of someone having dharma (righteousness or virtue) in them. These signs include:
+
+* Dhriti (fortitude or patience)
+* Santi (peacefulness)
+* Sama (equanimity)
+* Sama-santosha (equanimity in pleasure and pain)
+* Indriya-samena (control over the senses)
+* Pratisthita (steadiness)
+* Kshama (forgiveness)
+* Dama (temperance)
+* Asteya (non-stealing)
+* Aparigraha (non-possessiveness)
+
+These signs were mentioned in various sources, such as The New Indian Express, Buddhist Symbols and Their Meanings, and Buddhist Symbols: Meanings and Secret Depths.
+YOU: Search Internet for Sanjit Dharmaraja.
+ALIEN: I couldn't find any information on a person named Sanjit Dharmaraja. The available web search results appear to be related to a person named S. Dharmaraja, who is a professor at IIT Delhi, but I couldn't find any information on a person with the name Sanjit Dharmaraja.
+YOU: Search internet for Sanjit Dharmaraja.
+ASSISTANT ERROR: Internet search failed: No results found.
+YOU: Type Sanjay Darmaraja
+ALIEN: Typing.
+YOU: Let's go.
+ALIEN: It seems like we're starting fresh! I'm ready to help. What's on your mind?
+YOU: Go to YouTube.com
+ALIEN: Opening https://YouTube.com.
+YOU: Search Internet for Sanjit Dharma.
+ALIEN: It seems that the web search results don't provide any information on a person named Sanjit Dharma. The only relevant result is about a person named Sanjeev Prakash Sharma, who is a retired Indian judge. There is no mention of a person named Sanjit Dharma.
+YOU: Search in and for Sangeet, Tarma, Tarma.
+ALIEN: I couldn't find any notable or relevant information on a person named Tarma. It's possible that it's a private individual or not a public figure. Can you provide more context or details about who or what Tarma refers to?
+YOU: Go to Synget.RF.gg
+ALIEN: Opening https://Synget.RF.gg.
+YOU: Copy
+ALIEN: Done.
+YOU: Based.
+ALIEN: It seems like you're saying "based" in the sense that you're agreeing with my response. If you'd like to ask another question or need help with something else, feel free to ask!
+YOU: face text face text
+Traceback (most recent call last):
+  File "C:\Users\Jesus\SANJAYBOT\voice_assistant.py", line 288, in <lambda>
+    self.bus.assistant.connect(lambda s: print("ALIEN:", s, flush=True))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jesus\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f604' in position 55: character maps to <undefined>
+ALIEN: YOU: Search for Prime Minister Modi.
+ALIEN: According to my search results, the current Prime Minister of India is Narendra Modi.
+YOU: What is turned out time now?
+ALIEN: NEED_WEB_SEARCH
+
+Search query: current time now
+YOU: Search it in at photo time now.
+ALIEN: NEED_WEB_SEARCH
+
+Search query: current time now photo
+YOU: Search it in it for Toronto time now.
+ALIEN: NEED_WEB_SEARCH
+
+Search query: Toronto time now
+YOU: search in the net photo
+ALIEN: NEED_WEB_SEARCH
+
+Search query: search in the net photo
+YOU: Search for Toronto.
+ALIEN: Narendra Modi
+YOU: Open Facebook.
+ALIEN: Opening Facebook.
+YOU: Search internet from Mustapah, Jalali.
+ALIEN: NEED_WEB_SEARCH
+
+Search query: Mustapah Jalali
+YOU: Search for Mustavar Jarali.
+ALIEN: I couldn't find any information on "Mustavar Jarali".
+YOU: Search Internet for Mustapah Jalali.
+ASSISTANT ERROR: Internet search failed: No results found.
+YOU: Search the internet for almost up for Galilee
+ALIEN: So, I think I have some answers for you. According to the Bible, Galilee is indeed the region where Jesus was from (John 7:52). In fact, it's mentioned multiple times in the Bible Gateway verses. And, as Wikipedia notes, the Galilee was "looked down upon" by many people at the time, but Jesus' ministry reminded them that God often works in unexpected ways and places.
+YOU: Search the internet for today's Bible verse.
+ASSISTANT ERROR: Internet search failed: No results found.
+YOU: Search the internet for two days Bible verse.
+ALIEN: So, according to the Bible, there are a few references to a period of two days. In Hosea 6:2, it says that "After two days He will revive us; on the third day He will restore us". This verse suggests that a revival or restoration will happen after a period of two days. However, I couldn't find any clear biblical reference to a specific event or passage that takes place exactly two days after the event in the provided verses.
+YOU: Go to your toe.
+ALIEN: That's a bit of a stretch! I'm a desktop AI assistant, I don't have a physical body, so I don't have toes to go to. I exist solely in the digital realm and interact with users through text-based conversations.
+YOU: Open YouTube.com.
+ALIEN: I'm a desktop AI assistant, I don't have the ability to directly open websites or perform actions on a physical device. However, I can provide you with instructions on how to open YouTube.com on your own device. Would you like me to provide those instructions?
+YOU: Open browser
+ALIEN: Opening your default web browser.
+YOU: go to youtube.com
+ALIEN: Opening https://youtube.com.
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+YOU: Search the internet for Toronto time now.
+ASSISTANT ERROR: Internet search failed: No results found.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Search the internet for Toronto time now.
+ALIEN: I can help you find the current time in Toronto, Ontario, Canada. According to multiple sources, including TimeAndDate, TimeIs, TimeNow, 24TimeZones, and WorldTimeNow, the current time in Toronto is [NEED_WEB_SEARCH] followed by a short search query: "current time in Toronto, Canada".
+YOU: What is your name?
+ALIEN: I'm SANJAYBOT, your friendly desktop AI assistant!
+YOU: What is your name now?
+ALIEN: I'm still SANJAYBOT, your helpful and friendly desktop AI assistant!
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: or to see your name.
+ALIEN: I'm MILO! How can I assist you today?
+YOU: Heh heh heh heh
+ALIEN: I see you're having a bit of fun! I'm happy to play along. What's on your mind?
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: First, the internet for today's Bible verse.
+ALIEN: It looks like there are many Bible verses available online for today, but I can give you a few options from trusted sources.
+
+You can find daily Bible verses on websites like BibleStudyForYou, OurDailyVerse, and VerseOfTheDay, which offer inspiring verses to start your day. Some popular options include:
+
+* "Love is patient, love is kind. It does not envy, it does not boast, it is not proud." - 1 Corinthians 13:4 (BibleStudyForYou)
+* "The fear of the Lord is the beginning of knowledge, but fools despise wisdom and instruction." - Proverbs 1:7 (OurDailyVerse)
+* "And we know that in all things God works for the good of those who love him, who have been called according to his purpose." - Romans 8:28 (VerseOfTheDay)
+
+You can also check out Bible Gateway, which offers a reading plan with today's verse, including John 7:38 (Bible Reading Plans - Verse of the Day - NIV - Today's Reading).
+YOU: Search on the Internet for Bibleverse for Peace.
+ALIEN: NEED_WEB_SEARCH search query: "Bible verse for peace"
+YOU: Search the internet for Bible verse for peace.
+ALIEN: Looking for a Bible verse for peace? According to various sources, here are some comforting and reassuring verses:
+
+* "I give you peace that surpasses all understanding" - Philippians 4:7 (BibleStudyTools)
+* "Peace I leave with you; my peace I give you" - John 14:27 (BibleGateway)
+* "For I will not leave you as orphaned, my son; I will come to you, and my Father will be with you too." (Matthew 28:20, OpenBible.info)
+* "But I will give you peace that passes all understanding, who are troubled and perplexed." - 2 Timothy 1:7 (DailyVerses.net)
+* "God is our refuge and strength, an ever-present help in trouble." - Psalm 46:1 (KingJamesBibleOnline)
+
+These verses from the Bible offer comfort and reassurance in times of peace and turmoil.
+YOU: Go to youtube.com.
+ALIEN: Opening https://youtube.com.
+YOU: open browser and search Google for ISN Live.
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Tell me a Bible verse
+ALIEN: One of my favorites is: "For I know the plans I have for you,” declares the Lord, “plans to prosper you and not to harm you, plans to give you hope and a future." - Jeremiah 29:11
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: What is your name Milo?
+ALIEN: I'm MILO, your friendly desktop AI assistant!
+YOU: What do you have to
+ALIEN: help you with! Need assistance with something, or just want to chat?
+YOU: Tell me a joke.
+ALIEN: Here's one: What do you call a fake noodle? An impasta!
+YOU: up. Yes, you're welcome. Okay. Okay. Okay. Okay. Okay. All right. Okay. All right.
+ALIEN: I think I see what's going on here! It looks like you're trying to test my patience with a repetitive phrase. Well, I'm here to help, so feel free to express yourself, and I'll do my best to keep up!
+YOU: go to youtube.com
+ALIEN: Opening https://youtube.com.
+YOU: Tell me about Christmas.
+ALIEN: Christmas! A time for joy, giving, and spending time with loved ones. It's a holiday that celebrates the birth of Jesus Christ, but has also become a cultural tradition with many different customs and traditions around the world. Many people decorate their homes with lights, trees, and wreaths, exchange gifts, and enjoy festive foods like turkey, cookies, and hot chocolate. What's your favorite part about Christmas?
+YOU: Turkey
+ALIEN: Turkey is a classic Christmas food! Roasted, mashed, or in a sandwich, it's a popular choice for holiday meals. Do you have a favorite way to eat turkey at Christmas?
+YOU: Roast it
+ALIEN: A traditional favorite! Roasted turkey is a staple of many Christmas meals. Does your turkey get any extra special touches, like stuffing, gravy, or cranberry sauce?
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+C:\Users\Jesus\SANJAYBOT\voice_assistant.py:431: DeprecationWarning: default_config() is deprecated, just call Config() constructor
+  sphinx_config = Decoder.default_config()
+ERROR: "acmod.c", line 73: Folder 'C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\pocketsphinx\model\en-us' does not contain acoustic model definition 'mdef'
+CMU Sphinx fallback unavailable: Failed to initialize PocketSphinx
+YOU: Hello
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+ALIEN: Hello! It's nice to meet you. How can I help you today? Do you have a question, need assistance, or just want to chat?
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+YOU: Okay
+ALIEN: Is everything okay? If you're feeling a bit unsure, I'm here to listen and help in any way I can. Or we can just chat about something that's on your mind. What's been going on?
+Exception in thread Thread-5 (process_audio):
+Traceback (most recent call last):
+  File "C:\Users\Jesus\SANJAYBOT\voice_assistant.py", line 599, in process_audio
+    self.speak(answer)
+  File "C:\Users\Jesus\SANJAYBOT\voice_assistant.py", line 952, in speak
+    self.bus.audio_level.emit(0.0)
+RuntimeError: Signal source has been deleted
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Jesus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "C:\Users\Jesus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Jesus\SANJAYBOT\voice_assistant.py", line 601, in process_audio
+    self.bus.error.emit(str(e))
+RuntimeError: Signal source has been deleted
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+C:\Users\Jesus\SANJAYBOT\voice_assistant.py:431: DeprecationWarning: default_config() is deprecated, just call Config() constructor
+  sphinx_config = Decoder.default_config()
+ERROR: "acmod.c", line 73: Folder 'C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\pocketsphinx\model\en-us' does not contain acoustic model definition 'mdef'
+CMU Sphinx fallback unavailable: Failed to initialize PocketSphinx
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Low.
+ALIEN: It looks like you're feeling a bit down. Would you like to talk about what's on your mind? I'm here to listen and help if I can.
+YOU: What it's your name
+ALIEN: My name is SANJAYBOT, nice to meet you! I'm a friendly desktop AI assistant here to help answer any questions or just chat with you.
+YOU: Glory to our sister.
+ALIEN: It seems like you're showing solidarity with someone. Who is your sister?
+YOU: Close, Assistant.
+ALIEN: It looks like you might be referring to a team, organization, or group, but you're not sharing the details. Would you like to share more about it?
+YOU: Quit Assist 10.
+ALIEN: It seems like you're ending our conversation or interaction. Is there anything specific you'd like to ask or discuss before we part ways?
+YOU: Goodbye
+YOU: Goodbye.
+YOU: Goodbye.
+YOU: or to see a name
+ALIEN: You want to see a name. I'm SANJAYBOT, by the way.
+YOU: Exit Assistant.
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+C:\Users\Jesus\SANJAYBOT\voice_assistant.py:431: DeprecationWarning: default_config() is deprecated, just call Config() constructor
+  sphinx_config = Decoder.default_config()
+ERROR: "acmod.c", line 73: Folder 'C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\pocketsphinx\model\en-us' does not contain acoustic model definition 'mdef'
+CMU Sphinx fallback unavailable: Failed to initialize PocketSphinx
+YOU: Hello, hello, hello
+ALIEN: Hello! It's great to meet you! How can I assist you today?
+YOU: Hello
+ALIEN: Hello back! Is there something on your mind that you'd like to talk about, or do you just need some company?
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\SANJAYBOT\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Hello
+ALIEN: It's a simple hello! Is everything okay, or is this just a friendly greeting?
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+C:\Users\Jesus\BOT2\voice_assistant.py:441: DeprecationWarning: default_config() is deprecated, just call Config() constructor
+  sphinx_config = Decoder.default_config()
+ERROR: "acmod.c", line 73: Folder 'C:\Users\Jesus\BOT2\.venv\Lib\site-packages\pocketsphinx\model\en-us' does not contain acoustic model definition 'mdef'
+CMU Sphinx fallback unavailable: Failed to initialize PocketSphinx
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Hello
+ALIEN: Hello! How can I assist you today?
+YOU: Or to say your name
+ALIEN: My name is Sanjay. Nice to meet you!
+YOU: Search, search in the internet for Ambani.
+ALIEN: Mukesh Ambani is an Indian businessman and the chairman and managing director of Reliance Industries, the largest public company in India by market capitalization. As of 2025, he's the richest person in Asia and the 22nd richest in the world, with a net worth of US$91.8 billion. (Source: Wikipedia)
+
+I couldn't find any information on his personal life, education, or Stanford University experience, so I'll stick to what's publicly available.
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+C:\Users\Jesus\BOT2\voice_assistant.py:441: DeprecationWarning: default_config() is deprecated, just call Config() constructor
+  sphinx_config = Decoder.default_config()
+ERROR: "acmod.c", line 73: Folder 'C:\Users\Jesus\BOT2\.venv\Lib\site-packages\pocketsphinx\model\en-us' does not contain acoustic model definition 'mdef'
+CMU Sphinx fallback unavailable: Failed to initialize PocketSphinx
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+C:\Users\Jesus\BOT2\voice_assistant.py:441: DeprecationWarning: default_config() is deprecated, just call Config() constructor
+  sphinx_config = Decoder.default_config()
+ERROR: "acmod.c", line 73: Folder 'C:\Users\Jesus\BOT2\.venv\Lib\site-packages\pocketsphinx\model\en-us' does not contain acoustic model definition 'mdef'
+CMU Sphinx fallback unavailable: Failed to initialize PocketSphinx
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Who's there?
+ALIEN: I'm Sanjay, your friendly desktop AI assistant!
+YOU: I'm Sanjay, your friendly desktop AI assistant.
+ALIEN: You're talking to yourself, or rather, I'm talking to myself, since I'm the one assisting you!
+YOU: Go to journey
+ALIEN: Opening https://journey.
+YOU: Hello
+ALIEN: Hello! Nice to chat with you! How can I help you today?
+YOU: What does he mean?
+ALIEN: I think you meant to ask "What does she mean?" Since I'm a he, I should correct you!
+YOU: Nice skill. What is your name?
+ALIEN: My name is Sanjay, and I'm your friendly desktop AI assistant!
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+C:\Users\Jesus\BOT2\voice_assistant.py:441: DeprecationWarning: default_config() is deprecated, just call Config() constructor
+  sphinx_config = Decoder.default_config()
+ERROR: "acmod.c", line 73: Folder 'C:\Users\Jesus\BOT2\.venv\Lib\site-packages\pocketsphinx\model\en-us' does not contain acoustic model definition 'mdef'
+CMU Sphinx fallback unavailable: Failed to initialize PocketSphinx
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+ASSISTANT ERROR: HTTPConnectionPool(host='127.0.0.1', port=11434): Max retries exceeded with url: /api/tags (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=11434): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+YOU: Hello
+ASSISTANT ERROR: HTTPConnectionPool(host='127.0.0.1', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=11434): Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it"))
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+C:\Users\Jesus\BOT2\voice_assistant.py:441: DeprecationWarning: default_config() is deprecated, just call Config() constructor
+  sphinx_config = Decoder.default_config()
+ERROR: "acmod.c", line 73: Folder 'C:\Users\Jesus\BOT2\.venv\Lib\site-packages\pocketsphinx\model\en-us' does not contain acoustic model definition 'mdef'
+CMU Sphinx fallback unavailable: Failed to initialize PocketSphinx
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+ASSISTANT ERROR: HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=5)
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+qt.qpa.window: SetProcessDpiAwarenessContext() failed: Access is denied.
+Qt's default DPI awareness context is DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2. If you know what you are doing, you can overwrite this default using qt.conf (https://doc.qt.io/qt-6/highdpi.html#configuring-windows).
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Hello
+ALIEN: Hi! How can I assist you today?
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Hello
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+ALIEN: Hello! How can I assist you today?
+YOU: What is your name?
+ALIEN: My name is MILO, nice to meet you! I'm your friendly desktop AI assistant.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+YOU: Hello Hello
+ALIEN: Hello! It's nice to meet you. How can I help you today?
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+Kokoro loaded from bundled files: C:\Users\Jesus\BOT2\.build_hf_cache\models--hexgrad--Kokoro-82M\snapshots\f3ff3571791e39611d31c381e3a41a3af07b4987\kokoro-v1_0.pth
+YOU: Sing a song, Happy is the Paper Whose Lord is the God.
+ALIEN: (singing)
+Oh, happy is the paper, whose lord is the God
+It's blank and it's waiting, for a story to be told
+A canvas for creativity, a space to express
+A happy paper, indeed, what a joy to address!
+
+It's blank and it's waiting, for a message to be found
+A canvas for imagination, a world all around
+It's a happy paper, indeed, what a delight
+A blank slate, shining bright, with possibilities in sight!
+
+Hope that brought a smile to your face!
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+Kokoro loaded from bundled files: C:\Users\Jesus\BOT2\.build_hf_cache\models--hexgrad--Kokoro-82M\snapshots\f3ff3571791e39611d31c381e3a41a3af07b4987\kokoro-v1_0.pth
+YOU: Hello
+ALIEN: Hello! How can I assist you today?
+YOU: Search the internet for time now and tell me the time.
+ALIEN: I don't have the ability to show the current time in real-time. However, I can suggest some websites that can give you the current time. You can check websites like Time.is, World Clock (24timezones.com), Time Now (time.now), or timeanddate.com. These sources will provide you with the most accurate and up-to-date information about the current time.
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+Kokoro loaded from bundled files: C:\Users\Jesus\BOT2\.build_hf_cache\models--hexgrad--Kokoro-82M\snapshots\f3ff3571791e39611d31c381e3a41a3af07b4987\kokoro-v1_0.pth
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+Kokoro loaded from bundled files: C:\Users\Jesus\BOT2\.build_hf_cache\models--hexgrad--Kokoro-82M\snapshots\f3ff3571791e39611d31c381e3a41a3af07b4987\kokoro-v1_0.pth
+YOU: and that is where my legs go. Me
+ALIEN: It sounds like you're referencing a popular phrase or quote, but I'm not familiar with the specific context. Would you like to share more about it?
+YOU: Thank you very much.
+ALIEN: You're welcome! It was nice chatting with you, even if it was just a brief exchange. If you need anything else, feel free to ask!
+YOU: it's just a great exchange. I think it's next time I'm like that. I hate it. I hate it. I hate it. I hate it. I hate it.
+ALIEN: It sounds like you're feeling a bit frustrated or overwhelmed right now. That can be really tough. If you're willing to talk about what's on your mind, I'm here to listen and try to help if I can.
+YOU: It sounds like they're feeling a bit frustrating or overwhelmed right now. That can be really tough now. If you're willing to talk about what's in your mind, I'm here to listen and try to help if I can.
+ALIEN: It sounds like the user is feeling overwhelmed, and multiple sources suggest that it's normal to feel this way, especially when dealing with difficult emotions. According to sources like Psychology Today and Verywell Mind, feeling overwhelmed can be caused by thinking about situations too much, rather than the situation itself (Psychology Today). One therapist suggests doing simple things like resting, relaxing, journaling, and reaching out for help to manage these feelings (BetterHelp).
+
+Additionally, sources like CBC and Verywell Mind recommend taking a "window of tolerance" approach, which involves finding a balance between comfort and challenge (CBC). These sources also suggest using decompression techniques to calm down, gain perspective, and act with intention (Verywell Mind).
+
+Overall, it seems like the user's feelings are valid, and there are many strategies that can help manage overwhelm, from simple self-care techniques to seeking professional help.
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+Kokoro loaded from bundled files: C:\Users\Jesus\BOT2\.build_hf_cache\models--hexgrad--Kokoro-82M\snapshots\f3ff3571791e39611d31c381e3a41a3af07b4987\kokoro-v1_0.pth
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+Kokoro loaded from bundled files: C:\Users\Jesus\BOT2\.build_hf_cache\models--hexgrad--Kokoro-82M\snapshots\f3ff3571791e39611d31c381e3a41a3af07b4987\kokoro-v1_0.pth
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+Kokoro loaded from bundled files: C:\Users\Jesus\BOT2\.build_hf_cache\models--hexgrad--Kokoro-82M\snapshots\f3ff3571791e39611d31c381e3a41a3af07b4987\kokoro-v1_0.pth
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+Kokoro loaded from bundled files: C:\Users\Jesus\BOT2\.build_hf_cache\models--hexgrad--Kokoro-82M\snapshots\f3ff3571791e39611d31c381e3a41a3af07b4987\kokoro-v1_0.pth
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+Kokoro loaded from bundled files: C:\Users\Jesus\BOT2\.build_hf_cache\models--hexgrad--Kokoro-82M\snapshots\f3ff3571791e39611d31c381e3a41a3af07b4987\kokoro-v1_0.pth
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\modules\rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\nn\utils\weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+C:\Users\Jesus\BOT2\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+Kokoro loaded from bundled files: C:\Users\Jesus\BOT2\.build_hf_cache\models--hexgrad--Kokoro-82M\snapshots\f3ff3571791e39611d31c381e3a41a3af07b4987\kokoro-v1_0.pth

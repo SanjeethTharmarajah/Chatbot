@@ -7,6 +7,18 @@ import os, sys
 from pathlib import Path
 os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
 
+# Windowed (no-console) EXEs have sys.stdout/sys.stderr == None, which makes tqdm,
+# huggingface_hub, torch and kokoro crash with TypeError. Send both to a log file.
+if sys.stdout is None or sys.stderr is None or getattr(sys, "frozen", False):
+    try:
+        _log_dir = Path(sys.executable).parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
+        _log_file = open(_log_dir / "sanjaybot.log", "a", buffering=1, encoding="utf-8", errors="replace")
+    except Exception:
+        import tempfile
+        _log_file = open(Path(tempfile.gettempdir()) / "sanjaybot.log", "a", buffering=1, encoding="utf-8", errors="replace")
+    sys.stdout = _log_file
+    sys.stderr = _log_file
+
 
 def resource_path(*parts):
     """Return a resource path for both normal Python and PyInstaller builds."""
