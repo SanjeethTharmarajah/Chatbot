@@ -4,6 +4,8 @@ Transparent, frameless, always-on-top desktop avatar; click to pause/resume list
 right-click for controls. Uses local Whisper, Ollama and Kokoro.
 """
 import os, sys
+base = os.path.dirname(sys.executable if getattr(sys, "frozen", False) else __file__)
+python_exe = os.path.join(base, "python_embed", "python.exe")
 from pathlib import Path
 os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "1")
 
